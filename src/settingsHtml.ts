@@ -10,37 +10,31 @@ export function getSettingsHtml(nonce: string): string {
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      background: var(--vscode-editor-background);
-      color: var(--vscode-editor-foreground);
+      background: var(--vscode-sideBar-background);
+      color: var(--vscode-sideBar-foreground, var(--vscode-editor-foreground));
       font-family: var(--vscode-font-family);
       font-size: var(--vscode-font-size);
-      padding: 24px;
-    }
-
-    h1 {
-      font-size: 20px;
-      font-weight: 600;
-      margin-bottom: 4px;
+      padding: 8px;
     }
 
     .subtitle {
       color: var(--vscode-descriptionForeground);
-      font-size: 13px;
-      margin-bottom: 24px;
+      font-size: 12px;
+      margin-bottom: 12px;
     }
 
     .category {
-      margin-bottom: 16px;
+      margin-bottom: 8px;
       border: 1px solid var(--vscode-panel-border);
-      border-radius: 6px;
+      border-radius: 4px;
       overflow: hidden;
     }
 
     .category-header {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
+      gap: 8px;
+      padding: 8px 10px;
       background: var(--vscode-sideBarSectionHeader-background);
       cursor: pointer;
       user-select: none;
@@ -82,8 +76,8 @@ export function getSettingsHtml(nonce: string): string {
     .sound-row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 6px 14px 6px 28px;
+      gap: 8px;
+      padding: 5px 10px 5px 24px;
       border-top: 1px solid var(--vscode-panel-border);
     }
 
@@ -130,7 +124,6 @@ export function getSettingsHtml(nonce: string): string {
   </style>
 </head>
 <body>
-  <h1>Meme Sounds</h1>
   <p class="subtitle">Pick which sounds play when your commands fail</p>
   <div id="root"></div>
 

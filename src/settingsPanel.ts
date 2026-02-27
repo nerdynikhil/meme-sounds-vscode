@@ -20,52 +20,28 @@ interface CategoryPayload {
   allEnabled: boolean;
 }
 
-export class SettingsPanel {
-  public static currentPanel: SettingsPanel | undefined;
-  private static readonly viewType = "memeSoundsSettings";
+export class SettingsViewProvider implements vscode.WebviewViewProvider {
+  public static readonly viewId = "memeSounds.settings";
 
-  private readonly panel: vscode.WebviewPanel;
-  private readonly context: vscode.ExtensionContext;
-  private readonly categories: SoundCategory[];
-  private disposables: vscode.Disposable[] = [];
+  private view?: vscode.WebviewView;
 
-  private constructor(
-    panel: vscode.WebviewPanel,
-    context: vscode.ExtensionContext,
-    categories: SoundCategory[],
-  ) {
-    this.panel = panel;
-    this.context = context;
-    this.categories = categories;
+  constructor(
+    private readonly context: vscode.ExtensionContext,
+    private readonly categories: SoundCategory[],
+  ) {}
 
-    this.panel.webview.html = getSettingsHtml(getNonce());
+  public resolveWebviewView(webviewView: vscode.WebviewView): void {
+    this.view = webviewView;
+    webviewView.webview.options = { enableScripts: true };
+    webviewView.webview.html = getSettingsHtml(getNonce());
 
-    this.panel.webview.onDidReceiveMessage(
-      (msg) => this.handleMessage(msg),
-      undefined,
-      this.disposables,
+    webviewView.webview.onDidReceiveMessage((msg) =>
+      this.handleMessage(msg),
     );
 
-    this.panel.onDidDispose(() => this.dispose(), null, this.disposables);
-  }
-
-  public static createOrShow(
-    context: vscode.ExtensionContext,
-    categories: SoundCategory[],
-  ): void {
-    if (SettingsPanel.currentPanel) {
-      SettingsPanel.currentPanel.panel.reveal(vscode.ViewColumn.One);
-      return;
-    }
-
-    const panel = vscode.window.createWebviewPanel(
-      SettingsPanel.viewType,
-      "Meme Sounds",
-      vscode.ViewColumn.One,
-      { enableScripts: true },
-    );
-
-    SettingsPanel.currentPanel = new SettingsPanel(panel, context, categories);
+    webviewView.onDidChangeVisibility(() => {
+      if (webviewView.visible) this.sendState("init");
+    });
   }
 
   private buildPayload(): CategoryPayload[] {
@@ -86,7 +62,7 @@ export class SettingsPanel {
   }
 
   private sendState(command: "init" | "stateUpdated"): void {
-    this.panel.webview.postMessage({
+    this.view?.webview.postMessage({
       command,
       categories: this.buildPayload(),
     });
@@ -134,13 +110,6 @@ export class SettingsPanel {
         break;
       }
     }
-  }
-
-  private dispose(): void {
-    SettingsPanel.currentPanel = undefined;
-    this.panel.dispose();
-    for (const d of this.disposables) d.dispose();
-    this.disposables = [];
   }
 }
 
