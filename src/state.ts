@@ -3,6 +3,12 @@ import type { CategoryName } from "./sounds";
 
 const STATE_KEY = "memeSounds.enabledSounds";
 
+const DISABLED_BY_DEFAULT = new Set([
+  "random/spiderman.mp3",
+  "random/dextermeme.mp3",
+  "random/sadmeow.mp3",
+]);
+
 export function getEnabledMap(
   globalState: vscode.Memento,
 ): Record<string, boolean> {
@@ -23,6 +29,9 @@ export function isSoundEnabled(
 ): boolean {
   const map = getEnabledMap(globalState);
   if (soundId in map) return map[soundId];
+
+  // Per-sound override
+  if (DISABLED_BY_DEFAULT.has(soundId)) return false;
 
   // Fall back to category default
   const category = soundId.split("/")[0] as CategoryName;
