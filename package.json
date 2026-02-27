@@ -3,7 +3,7 @@
   "displayName": "Meme Sounds",
   "description": "Plays a random meme sound when a command fails in the terminal.",
   "version": "0.0.1",
-  "publisher": "NerdyNikhil",
+  "publisher": "nerdynikhil",
   "engines": {
     "vscode": "^1.93.0"
   },

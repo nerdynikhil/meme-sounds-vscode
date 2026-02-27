@@ -22,7 +22,7 @@ export interface SoundCategory {
 
 export const CATEGORY_DEFAULTS: Record<CategoryName, boolean> = {
   random: true,
-  indian: true,
+  indian: false,
   nsfw: false,
 };
 
