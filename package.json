@@ -1,0 +1,30 @@
+{
+  "name": "meme-sounds",
+  "displayName": "Meme Sounds",
+  "description": "Plays a random meme sound when a command fails in the terminal.",
+  "version": "0.0.1",
+  "publisher": "NerdyNikhil",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "icon": "images/icon.png",
+  "scripts": {
+    "compile": "webpack",
+    "watch": "webpack --watch"
+  },
+  "devDependencies": {
+    "@types/node": "^18.x",
+    "@types/vscode": "^1.93.0",
+    "ts-loader": "^9.x",
+    "typescript": "^5.x",
+    "webpack": "^5.x",
+    "webpack-cli": "^5.x"
+  }
+}
