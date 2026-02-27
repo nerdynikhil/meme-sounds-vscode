@@ -5,6 +5,7 @@ import {
   rebuildEnabledPool,
   playRandomSound,
 } from "./sounds";
+import { SettingsPanel } from "./settingsPanel";
 
 const IGNORED_EXIT_CODES = new Set([0, 130]);
 
@@ -56,6 +57,13 @@ export function activate(context: vscode.ExtensionContext): void {
   );
 
   rebuildEnabledPool(categories, context.globalState);
+  context.globalState.setKeysForSync(["memeSounds.enabledSounds"]);
+
+  context.subscriptions.push(
+    vscode.commands.registerCommand("memeSounds.openSettings", () => {
+      SettingsPanel.createOrShow(context, categories);
+    }),
+  );
 
   context.subscriptions.push(
     vscode.tasks.onDidEndTaskProcess((e) => {

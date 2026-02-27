@@ -15,6 +15,14 @@
   ],
   "main": "./dist/extension.js",
   "icon": "images/icon.png",
+  "contributes": {
+    "commands": [
+      {
+        "command": "memeSounds.openSettings",
+        "title": "Meme Sounds: Settings"
+      }
+    ]
+  },
   "scripts": {
     "compile": "webpack",
     "watch": "webpack --watch"
